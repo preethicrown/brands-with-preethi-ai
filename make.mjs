@@ -104,7 +104,7 @@ function makeMusic(seconds, cuts) {
 // 5. CAPTIONS: big, three words at a time, spoken word in violet
 const ts = (s) => { const c = Math.max(0, Math.round(s * 100)); return `${Math.floor(c / 360000)}:${String(Math.floor(c / 6000) % 60).padStart(2, "0")}:${String(Math.floor(c / 100) % 60).padStart(2, "0")}.${String(c % 100).padStart(2, "0")}`; };
 function makeCaptions(scenes, total) {
-  const font = "Segoe UI Black", ev = [];
+  const font = process.env.FONT || "Segoe UI Black", ev = [];
   ev.push(`Dialogue: 0,${ts(0)},${ts(total)},Tag,,0,0,0,,BRANDS WITH PREETHI`);
   for (const s of scenes) {
     const end = s.start + s.len;

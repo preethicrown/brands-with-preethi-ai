@@ -1,0 +1,53 @@
+name: Daily brand story
+on:
+  schedule:
+    - cron: "30 12 * * *" # 6:00 PM India time, every day
+  workflow_dispatch:
+    inputs:
+      topic: { description: "Topic (empty = next in topics.txt)", default: "" }
+      post: { description: "Post it", type: boolean, default: false }
+      rerender: { description: "Make the video again", type: boolean, default: false }
+permissions:
+  contents: write
+concurrency: daily
+jobs:
+  make-and-post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      TOPIC: ${{ inputs.topic }}
+      FONT: Lato Black
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-lato
+      - run: npm ci --ignore-scripts && npm install -g @anthropic-ai/claude-code
+      - name: Claude writes, code makes the video
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          RERENDER: ${{ inputs.rerender }}
+        run: node auto.mjs prepare
+      - uses: actions/upload-artifact@v4
+        with: { name: video, path: output/ }
+      - name: Save the video to the repo
+        if: github.event_name == 'schedule' || inputs.post
+        run: |
+          git config user.name "brands-with-preethi-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add output scripts
+          git diff --cached --quiet || (git commit -m "New video" && git push)
+          echo "VIDEO_REF=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+      - name: Post to Instagram and YouTube
+        if: github.event_name == 'schedule' || inputs.post
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: node auto.mjs post
+      - name: Remember what was posted
+        if: always() && (github.event_name == 'schedule' || inputs.post)
+        run: |
+          git add posted.json
+          git diff --cached --quiet || (git commit -m "Posted" && git push)
