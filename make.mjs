@@ -108,7 +108,7 @@ function makeCaptions(scenes, total) {
   ev.push(`Dialogue: 0,${ts(0)},${ts(total)},Tag,,0,0,0,,BRANDS WITH PREETHI`);
   for (const s of scenes) {
     const end = s.start + s.len;
-    if (s.big) ev.push(`Dialogue: 1,${ts(s.start)},${ts(end)},Big,,0,0,0,,{\\fscx70\\fscy70\\t(0,160,\\fscx106\\fscy106)\\t(160,260,\\fscx100\\fscy100)}${s.big}`);
+    if (s.big) ev.push(`Dialogue: 1,${ts(s.start)},${ts(end)},Big,,0,0,0,,{${s.low ? "\\an2\\pos(540,1290)" : ""}\\fscx70\\fscy70\\t(0,160,\\fscx106\\fscy106)\\t(160,260,\\fscx100\\fscy100)}${s.big}`);
     for (let i = 0; i < s.words.length; i += 3) {
       const g = s.words.slice(i, i + 3), next = s.words[i + 3];
       g.forEach((w, k) => {

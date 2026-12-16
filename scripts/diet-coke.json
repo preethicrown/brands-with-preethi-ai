@@ -1,14 +1,50 @@
 {
   "title": "Diet Coke is not Coke without sugar",
   "scenes": [
-    { "say": "Diet Coke is not Coke without sugar. It never was.", "big": "NOT COKE\\NWITHOUT SUGAR", "search": "soda can" },
-    { "say": "It launched in 1982, with a different recipe.", "big": "1982", "search": "cola glass" },
-    { "say": "But the team felt it could not win as a diet drink.", "big": "THE PROBLEM", "search": "office meeting" },
-    { "say": "So they did not sell the diet. They sold the taste.", "big": "SELL THE TASTE", "search": "cola ice" },
-    { "say": "The famous line? Just for the taste of it.", "big": "JUST FOR THE\\NTASTE OF IT", "search": "stage dancers" },
-    { "say": "And it became a drink the whole world knows.", "big": "", "search": "friends drinks" },
-    { "say": "The lesson? Do not sell what you removed. Sell what people feel.", "big": "THE LESSON", "search": "happy woman" },
-    { "say": "Now you know. Follow Brands with Preethi.", "big": "1 BRAND\\N1 LESSON", "search": "fairy lights" }
+    {
+      "say": "Diet Coke is not Coke without sugar. It never was.",
+      "big": "NOT COKE\\NWITHOUT SUGAR",
+      "search": "soda can",
+      "low": true
+    },
+    {
+      "say": "It launched in 1982, with a different recipe.",
+      "big": "1982",
+      "search": "cola glass",
+      "low": true
+    },
+    {
+      "say": "But the team felt it could not win as a diet drink.",
+      "big": "THE PROBLEM",
+      "search": "office meeting"
+    },
+    {
+      "say": "So they did not sell the diet. They sold the taste.",
+      "big": "SELL THE TASTE",
+      "search": "cola ice"
+    },
+    {
+      "say": "The famous line? Just for the taste of it.",
+      "big": "JUST FOR THE\\NTASTE OF IT",
+      "search": "stage dancers"
+    },
+    {
+      "say": "And it became a drink the whole world knows.",
+      "big": "",
+      "search": "friends drinks"
+    },
+    {
+      "say": "The lesson? Do not sell what you removed. Sell what people feel.",
+      "big": "THE LESSON",
+      "search": "happy woman",
+      "low": true
+    },
+    {
+      "say": "Now you know. Follow Brands with Preethi.",
+      "big": "1 BRAND\\N1 LESSON",
+      "search": "fairy lights",
+      "low": true
+    }
   ],
   "caption": "Diet Coke is not just Coke without sugar. It launched in 1982 with a different recipe, and it was sold on taste, not on diet. The lesson: do not sell what you removed. Sell what people feel. Which brand should I do next?\n\nMade with AI: script, voice and visuals. Not sponsored by or linked to Coca-Cola.\n\n#DietCoke #BrandStories #BusinessLessons #Marketing #BrandsWithPreethi"
 }
